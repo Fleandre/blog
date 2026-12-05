@@ -15,10 +15,13 @@ a:hover{text-decoration:underline}
 header{margin-bottom:24px}
 header h1{font-size:28px;margin:0 0 4px}
 header p{color:var(--muted);margin:0}
-.toolbar{position:sticky;top:0;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--border);margin-bottom:20px;z-index:10}
+.toolbar{padding:12px 0;border-bottom:1px solid var(--border);margin-bottom:20px}
 #search{width:100%;padding:10px 12px;font-size:15px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)}
-.chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+.chips{margin-top:10px;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips.expanded{flex-wrap:wrap;overflow:visible}
+.chip{flex:0 0 auto;white-space:nowrap;border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+.tagstoggle{margin-top:8px;font-size:13px;color:var(--muted);background:none;border:none;padding:0;cursor:pointer}
 .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .sortrow{margin-top:10px;font-size:13px;color:var(--muted)}
 .sortrow select{font-size:13px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text)}
@@ -51,6 +54,7 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="toolbar">
 <input id="search" type="search" placeholder="搜索标题 / 作者 / 标签 / 要点…" autocomplete="off">
 <div class="chips"><button class="chip" data-tag="AI Agent">AI Agent</button><button class="chip" data-tag="Claude Code">Claude Code</button><button class="chip" data-tag="插件">插件</button><button class="chip" data-tag="Skills">Skills</button><button class="chip" data-tag="Agent Skills">Agent Skills</button><button class="chip" data-tag="开源">开源</button><button class="chip" data-tag="本地优先">本地优先</button><button class="chip" data-tag="自建">自建</button><button class="chip" data-tag="Gemini">Gemini</button><button class="chip" data-tag="Google AI Pro">Google AI Pro</button><button class="chip" data-tag="模型">模型</button><button class="chip" data-tag="搜索">搜索</button><button class="chip" data-tag="Evals">Evals</button><button class="chip" data-tag="提示词">提示词</button><button class="chip" data-tag="方法论">方法论</button><button class="chip" data-tag="上下文">上下文</button><button class="chip" data-tag="记忆">记忆</button><button class="chip" data-tag="创业">创业</button><button class="chip" data-tag="Infra">Infra</button><button class="chip" data-tag="Tailscale">Tailscale</button><button class="chip" data-tag="LLM">LLM</button><button class="chip" data-tag="MiniMax">MiniMax</button><button class="chip" data-tag="技术报告">技术报告</button><button class="chip" data-tag="模型原理">模型原理</button><button class="chip" data-tag="Qwen">Qwen</button><button class="chip" data-tag="本地部署">本地部署</button><button class="chip" data-tag="Agent">Agent</button><button class="chip" data-tag="Claude">Claude</button><button class="chip" data-tag="可靠性">可靠性</button><button class="chip" data-tag="安全">安全</button><button class="chip" data-tag="验证">验证</button><button class="chip" data-tag="Codex">Codex</button><button class="chip" data-tag="开源工具">开源工具</button><button class="chip" data-tag="worktree">worktree</button><button class="chip" data-tag="多 agent">多 agent</button><button class="chip" data-tag="Peer Relay">Peer Relay</button><button class="chip" data-tag="后量子密码">后量子密码</button><button class="chip" data-tag="WireGuard">WireGuard</button><button class="chip" data-tag="MCP">MCP</button><button class="chip" data-tag="用量">用量</button><button class="chip" data-tag="云端 agent">云端 agent</button><button class="chip" data-tag="个人 agent">个人 agent</button><button class="chip" data-tag="对齐">对齐</button><button class="chip" data-tag="评估">评估</button><button class="chip" data-tag="代码重构">代码重构</button><button class="chip" data-tag="野心">野心</button><button class="chip" data-tag="产品">产品</button><button class="chip" data-tag="实验">实验</button><button class="chip" data-tag="代码审查">代码审查</button><button class="chip" data-tag="逻辑 bug">逻辑 bug</button><button class="chip" data-tag="代码评审">代码评审</button><button class="chip" data-tag="LLM 推理">LLM 推理</button><button class="chip" data-tag="vLLM">vLLM</button><button class="chip" data-tag="SGLang">SGLang</button><button class="chip" data-tag="性能优化">性能优化</button><button class="chip" data-tag="编程语言">编程语言</button><button class="chip" data-tag="形式化验证">形式化验证</button><button class="chip" data-tag="成本">成本</button><button class="chip" data-tag="产品与创业">产品与创业</button><button class="chip" data-tag="一人公司">一人公司</button><button class="chip" data-tag="创作者">创作者</button><button class="chip" data-tag="个人品牌">个人品牌</button></div>
+<button class="tagstoggle" id="tagsToggle" type="button">展开全部标签 ▾</button>
 <div class="sortrow">排序：<select id="sort"><option value="desc">最新在前</option><option value="asc">最早在前</option></select></div>
 </div>
 <div id="count"></div>
@@ -304,6 +308,12 @@ document.querySelectorAll('.chip').forEach(ch=>{
   });
 });
 search.addEventListener('input',apply);
+const tagsToggle=document.getElementById('tagsToggle');
+const chipsBox=document.querySelector('.chips');
+tagsToggle.addEventListener('click',()=>{
+  const open=chipsBox.classList.toggle('expanded');
+  tagsToggle.textContent=open?'收起标签 ▴':'展开全部标签 ▾';
+});
 sortSel.addEventListener('change',()=>{
   const list=document.getElementById('list');
   const arr=[...cards];
