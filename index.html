@@ -8,15 +8,17 @@
 <style>*{box-sizing:border-box}
 :root{--bg:#fafafa;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#e5e5e5;--accent:#2563eb;--chip:#f0f0f0}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#e8e8e8;--muted:#a0a0a0;--border:#333;--accent:#7aa7ff;--chip:#2a2a2a}}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-a{color:var(--accent);text-decoration:none}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-wrap:break-word}
+a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere;word-break:break-all}
 a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--chip);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere;word-break:break-all}
 .wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
 header{margin-bottom:24px}
 header h1{font-size:28px;margin:0 0 4px}
 header p{color:var(--muted);margin:0}
 .toolbar{padding:12px 0;border-bottom:1px solid var(--border);margin-bottom:20px}
-#search{width:100%;padding:10px 12px;font-size:15px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)}
+#search{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)}
 .chips{margin-top:10px;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chips.expanded{flex-wrap:wrap;overflow:visible}
@@ -33,8 +35,9 @@ header p{color:var(--muted);margin:0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .tag{font-size:12px;background:var(--chip);border-radius:999px;padding:2px 10px;color:var(--muted)}
 .summary{margin:8px 0}
-.card ul,.post ul{margin:8px 0;padding-left:20px}
-.card li,.post li{margin-bottom:4px}
+.card ul,.post ul{margin:8px 0;padding-left:20px;min-width:0}
+.card li,.post li{margin-bottom:4px;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.post a{overflow-wrap:anywhere;word-break:break-all}
 .orig{font-size:13px;margin-top:10px}
 footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
 .nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;font-size:14px}
@@ -42,7 +45,7 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 .post h1{font-size:24px;line-height:1.4;margin:0 0 8px}
 .extra{margin-top:16px;font-size:14px}
 .extra li{margin-bottom:4px}
-@media (max-width:600px){.wrap{padding:16px 12px 48px}header h1{font-size:24px}.card{padding:14px 16px}}
+@media (max-width:600px){.wrap{padding:16px 12px 48px}header h1{font-size:24px}header p{font-size:14px}.card{padding:14px 14px}.card h2{font-size:18px}.meta{font-size:12px}.post h1{font-size:21px}.card ul,.post ul{padding-left:18px}}
 </style>
 </head>
 <body>
@@ -63,15 +66,15 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <h2><a href="posts/1.html">Claude Code v2.1.337 — 终端里直接从 git 地址装插件，技能可后台跑</a></h2>
 <div class="meta">Anthropic（Claude Code 团队） · 2026-12-05 03:25 CST（2026-12-04 19:25 UTC）</div>
 <div class="tags"><span class="tag">AI Agent</span><span class="tag">Claude Code</span><span class="tag">插件</span><span class="tag">Skills</span></div>
-<p class="summary">装插件不用再进设置翻 marketplace，粘贴 git 地址就能装；技能能转后台跑，但 `claude -p` 自动模式多了一个可能打断脚本的 exit 1。</p>
-<ul><li>新增 `/plugin install &lt;git 地址&gt;`：粘贴 `git@`、`<a href="https://`" target="_blank" rel="noopener">https://`</a> 或 `owner/repo` 就能装插件立即用，已打开的会话无需 `/reload-plugins` 即可加载新装的插件。</li><li>技能可后台运行：Desktop、云端和 Remote Control 会话里，运行中的技能能转后台（`background: false` 可保持前台）。</li><li>破坏性变化：`claude -p` 与 SDK 的自动模式在无法检查某个动作时，现在以 exit 1 退出（`is_error: true`）；脚本要处理，或用 `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` 退出。</li></ul>
+<p class="summary">装插件不用再进设置翻 marketplace，粘贴 git 地址就能装；技能能转后台跑，但 <code>claude -p</code> 自动模式多了一个可能打断脚本的 exit 1。</p>
+<ul><li>新增 <code>/plugin install &lt;git 地址&gt;</code>：粘贴 <code>git@</code>、<code>https://</code> 或 <code>owner/repo</code> 就能装插件立即用，已打开的会话无需 <code>/reload-plugins</code> 即可加载新装的插件。</li><li>技能可后台运行：Desktop、云端和 Remote Control 会话里，运行中的技能能转后台（<code>background: false</code> 可保持前台）。</li><li>破坏性变化：<code>claude -p</code> 与 SDK 的自动模式在无法检查某个动作时，现在以 exit 1 退出（<code>is_error: true</code>）；脚本要处理，或用 <code>CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1</code> 退出。</li></ul>
 <div class="orig"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337" target="_blank" rel="noopener">原文</a></div>
 </article>
 <article class="card" data-date="2026-12-05" data-tags="AI Agent|Agent Skills|开源|Claude Code" data-search="mattpocock/skills — 可直接抄的 Agent Skills 合集 Matt Pocock 2026-12-05（当日 GitHub Trending 第 1 名） 把 `.agents` 目录里的实战 skills 开源出来，可直接装进 Claude Code 用，是搭个人 agent 工作流现成可抄的参考。 AI Agent Agent Skills 开源 Claude Code 实战向 skills 合集，面向 Claude Code 等编程 agent，当日登顶 GitHub Trending。 和收藏里的 Uber agent skills 评估文章是同一条线：这次是能直接拿来用的 skill 本体。 Chou 正在搭自己的 agent 系统（info-scout 用的就是 skill），这类合集是抄作业最快的来源。">
 <h2><a href="posts/2.html">mattpocock/skills — 可直接抄的 Agent Skills 合集</a></h2>
 <div class="meta">Matt Pocock · 2026-12-05（当日 GitHub Trending 第 1 名） · 约 28,692 stars，当日 +694</div>
 <div class="tags"><span class="tag">AI Agent</span><span class="tag">Agent Skills</span><span class="tag">开源</span><span class="tag">Claude Code</span></div>
-<p class="summary">把 `.agents` 目录里的实战 skills 开源出来，可直接装进 Claude Code 用，是搭个人 agent 工作流现成可抄的参考。</p>
+<p class="summary">把 <code>.agents</code> 目录里的实战 skills 开源出来，可直接装进 Claude Code 用，是搭个人 agent 工作流现成可抄的参考。</p>
 <ul><li>实战向 skills 合集，面向 Claude Code 等编程 agent，当日登顶 GitHub Trending。</li><li>和收藏里的 Uber agent skills 评估文章是同一条线：这次是能直接拿来用的 skill 本体。</li><li>Chou 正在搭自己的 agent 系统（info-scout 用的就是 skill），这类合集是抄作业最快的来源。</li></ul>
 <div class="orig"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">原文</a></div>
 </article>
@@ -104,7 +107,7 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="meta">Anthropic（Claude Code 团队） · 2026-12-04 04:16 CST</div>
 <div class="tags"><span class="tag">AI Agent</span><span class="tag">Claude Code</span><span class="tag">上下文</span></div>
 <p class="summary">2.1.335 隔天又发一版，修的都是长会话和高频操作里会实际踩到的坑。</p>
-<ul><li>自动压缩放弃时会明确提示一行，不再悄悄失败；`/status` 的用量百分比改按 auto-compact 窗口计算，和 `/context` 一致。</li><li>Glob 在大仓库里提速：带目录名的模式只搜该目录；修了退出 worktree 会话时 git 慢导致最长 10 分钟卡空白提示的问题。</li><li>Remote Control 相关修了一批：大消息收不到、后台会话重复干活、`/btw` 边问要等整轮结束等；另有 macOS 上 computer use 安全收紧的延续。</li></ul>
+<ul><li>自动压缩放弃时会明确提示一行，不再悄悄失败；<code>/status</code> 的用量百分比改按 auto-compact 窗口计算，和 <code>/context</code> 一致。</li><li>Glob 在大仓库里提速：带目录名的模式只搜该目录；修了退出 worktree 会话时 git 慢导致最长 10 分钟卡空白提示的问题。</li><li>Remote Control 相关修了一批：大消息收不到、后台会话重复干活、<code>/btw</code> 边问要等整轮结束等；另有 macOS 上 computer use 安全收紧的延续。</li></ul>
 <div class="orig"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.336" target="_blank" rel="noopener">原文</a></div>
 </article>
 <article class="card" data-date="2026-12-04 01:48" data-tags="AI Agent|方法论|记忆|Skills|Evals|创业" data-search="How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc) Greg Isenberg（@gregisenberg，已认证，77.5万关注者；Startup Ideas Podcast 主持人，LateCheckout CEO） 2026-12-04 01:48 把 Agent 用得出色的关键不是换更强的模型，而是围绕模型搭一套个人系统——好 brief、可积累的记忆、沉淀成 skill 的重复工作、用 eval 检验。 AI Agent 方法论 记忆 Skills Evals 创业 大多数人只发挥了 AI 的一小部分：问一个问题、拿一个还行的答案就走；真正有优势的人用同样的模型，但模型周围有一套系统。 1、像对待新员工一样交办（brief）：目标、背景、完成标准、不要做的事、交付前怎么检验；开始前让 Agent 最多问五个不清楚的问题；出错先修 brief 不是只修输出。 2、给它记忆（brain/ 文件夹）：AGENTS.md、me.md、voice.md、facts.md、decisions.md、people/、projects/；每项任务结束时更新 brain；每周清理过时和冲突项；单会话只做一个任务，用 handoff.md 交接。 3、写自己的 skill：先一起做一次、纠正它，再把做法存成一页 SKILL.md；description 最重要，决定 Agent 是否调用它；每次出错就更新 skill。 4、用 eval 测试：给 Agent 已知优秀答案的工作做考试，约 20 个真实案例，至少三分之一是难题；用不同模型当评委，PASS/FAIL 打分，不用 1–5 分；改一处、重跑、变好保留、变差撤销；留 5 个保留案例防过拟合。 5、培养品味与主动性（taste.md）：喜欢和讨厌的作品各 5 个、Always/Never、一条标准——“敢署名发给尊敬的人”；拒绝时写一句原因；别接受第一个“做不到”，要替代方案。 6、同时跑多个 Agent：三个互不依赖的 brief 分给不同 Agent，或“经理 + 检查”结构；用 git worktree 隔离；最适合并行的是有明确完成标准且背后有 eval 的任务。 7、连接工具并排程：先接邮件/日历只读权限；工作日早上简报和夜间复盘（dreaming）两个例行任务，先用只起草不发送的 draft 模式跑一两周；密码和卡号放工具自带的凭据存储，别写进文件或提示词。 结论：如果只做一件事，就今天建记忆文件夹；文件比工具长寿，模型和工具会换，brain/、skills/、evals/ 可以迁移。 注意：正文无站外链接；26 分钟长文，以上为按原文结构概括的要点。">
@@ -128,7 +131,7 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="meta">AM09:21（@AM09_21，已认证） · 2026-12-04 00:21 · 16.8万浏览、3175点赞、4196书签、355转帖、21回复</div>
 <div class="tags"><span class="tag">LLM</span><span class="tag">MiniMax</span><span class="tag">技术报告</span><span class="tag">模型原理</span></div>
 <p class="summary">MiniMax M4 的技术报告覆盖了现代 LLM 的几乎全部领域，适合按兴趣深挖不理解的部分，是一份学 LLM 的好教材。</p>
-<ul><li>帖子本身是日文短帖，作者强烈推荐这份报告，称“ガチで面白い”（真的很有意思）。</li><li>报告原文在 GitHub：MiniMax-AI/MiniMax-M4 仓库里的 `docs/MiniMax_M4_Technical_Report.pdf`（帖子里的短链 <a href="https://t.co/6oCVaZSYMW" target="_blank" rel="noopener">https://t.co/6oCVaZSYMW</a> 指向它）。</li><li>作者的读法建议：不用从头啃完，遇到不懂的部分按兴趣驱动往下挖，就能逐步达到“LLM 完全理解了”的状态。</li></ul>
+<ul><li>帖子本身是日文短帖，作者强烈推荐这份报告，称“ガチで面白い”（真的很有意思）。</li><li>报告原文在 GitHub：MiniMax-AI/MiniMax-M4 仓库里的 <code>docs/MiniMax_M4_Technical_Report.pdf</code>（帖子里的短链 <a href="https://t.co/6oCVaZSYMW" target="_blank" rel="noopener">https://t.co/6oCVaZSYMW</a> 指向它）。</li><li>作者的读法建议：不用从头啃完，遇到不懂的部分按兴趣驱动往下挖，就能逐步达到“LLM 完全理解了”的状态。</li></ul>
 <div class="orig"><a href="https://x.com/am09_21/status/2128524985849520465" target="_blank" rel="noopener">原文</a></div>
 </article>
 <article class="card" data-date="2026-12-04" data-tags="开源|LLM|Qwen|本地部署|Agent" data-search="阿里 Qwen4-35B-A3B 开源 — Apache 2.0、原生 1M 上下文、每 token 只激活约 3B 参数 阿里巴巴 Qwen 团队（@Alibaba_Qwen） 2026-12-04（Hugging Face 当日上线） 国产开源大模型同一条线上的新进展：1M 上下文 + Apache 2.0 + 可本地跑，以后在云服务器或本地部署 agent 时可做廉价模型备选。 开源 LLM Qwen 本地部署 Agent 原生多模态 MoE：35B 主参数、每 token 激活约 3.8B，原生 1,048,576 token 上下文，Apache 2.0 协议。 支持 vLLM、SGLang、llama.cpp、Ollama、MLX 等；4-bit 量化后单张消费级显卡可跑。 官方称 agentic 评测接近 Qwen3.8-Flash-Next；SGLang 实测单张 RTX 5090 解码 512 tok/s。 注意：个别媒体把发布时间标为 2026-12-03 20:00 UTC，但 Hugging Face 上线与多家报道均为 12 月 4 日，按 12-04 计入。">
@@ -168,7 +171,7 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="meta">Pandromeda（基于 Anthropic 公开 changelog 的整理，非官方博客） · 2026-12-03</div>
 <div class="tags"><span class="tag">AI Agent</span><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">上下文</span><span class="tag">用量</span></div>
 <p class="summary">直接能用的工作流改进：加 MCP 不用再打开浏览器了。</p>
-<ul><li>新增 `claude mcp add --web`：不用打开浏览器，直接在终端把远程 MCP 服务器注册为 claude.ai connector（付费计划）。</li><li>`/model`、`/effort`、`/mcp`、`/advisor`、`/tui`、`/color` 支持 Tab 补全；新增 `/access` 查看账号加入了哪些验证项目；新增 `Interrupt` hook 事件（用户打断正在运行的 turn 时触发）。</li><li>同周另三版（2.1.332–2.1.334，11 月 25 日–12 月 1 日）还加了 REVIEW.md 支持、可搜索的模型选择器等；macOS 上 computer use 的安全限制收紧，更多操作默认被拒。</li></ul>
+<ul><li>新增 <code>claude mcp add --web</code>：不用打开浏览器，直接在终端把远程 MCP 服务器注册为 claude.ai connector（付费计划）。</li><li><code>/model</code>、<code>/effort</code>、<code>/mcp</code>、<code>/advisor</code>、<code>/tui</code>、<code>/color</code> 支持 Tab 补全；新增 <code>/access</code> 查看账号加入了哪些验证项目；新增 <code>Interrupt</code> hook 事件（用户打断正在运行的 turn 时触发）。</li><li>同周另三版（2.1.332–2.1.334，11 月 25 日–12 月 1 日）还加了 REVIEW.md 支持、可搜索的模型选择器等；macOS 上 computer use 的安全限制收紧，更多操作默认被拒。</li></ul>
 <div class="orig"><a href="https://pandromeda.com/software/claude-code-21335-whats-new-this-week-explained" target="_blank" rel="noopener">原文</a> <a href="https://aitoolranked.com/news/claude-code-autocompact-400k-default-how-to-keep-1m-context" target="_blank" rel="noopener">原文</a> <a href="https://pandromeda.com/software/claude-code-21335-whats-new-this-week-explained" target="_blank" rel="noopener">相关解读</a></div>
 </article>
 <article class="card" data-date="2026-12-03" data-tags="Codex|AI Agent|验证|云端 agent" data-search="OpenAI Codex Cloud：写完代码自己开浏览器复现 bug OpenAI（BlockBeats 快讯转述） 2026-12-03（能力由 OpenAI Developers 于 2026-11-30 在 X 上宣布） Codex 从“本地写代码”升级为“云端写 + 自己打开浏览器验证”。 Codex AI Agent 验证 云端 agent 整合插件、原生云端浏览器、桌面控制和实时预览，写完代码后可在云端虚拟机里自己启动服务、打开页面点按、按报错步骤复现 bug，不用先配 Playwright 之类的测试脚本。 面向 ChatGPT Plus、Pro、Business 用户；云虚拟机默认保留状态 7 天，Plus 为 2 核 / 8GB，Pro 及以上为 4 核 / 16GB。 OpenAI 开发者体验负责人 Romain Huet 称，Codex 最初就想跑在云端，只是当时模型能力不够才先从本地做起。">
