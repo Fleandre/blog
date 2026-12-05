@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Ambition is your Agent&#x27;s Bottleneck · 好文章收藏</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#fafafa;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#e5e5e5;--accent:#2563eb;--chip:#f0f0f0}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#e8e8e8;--muted:#a0a0a0;--border:#333;--accent:#7aa7ff;--chip:#2a2a2a}}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+header{margin-bottom:24px}
+header h1{font-size:28px;margin:0 0 4px}
+header p{color:var(--muted);margin:0}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--border);margin-bottom:20px;z-index:10}
+#search{width:100%;padding:10px 12px;font-size:15px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)}
+.chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sortrow{margin-top:10px;font-size:13px;color:var(--muted)}
+.sortrow select{font-size:13px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text)}
+#count{font-size:13px;color:var(--muted);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:19px;line-height:1.4;margin:0 0 6px}
+.card h2 a{color:var(--text)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{font-size:12px;background:var(--chip);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.summary{margin:8px 0}
+.card ul,.post ul{margin:8px 0;padding-left:20px}
+.card li,.post li{margin-bottom:4px}
+.orig{font-size:13px;margin-top:10px}
+footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;font-size:14px}
+.back{font-size:14px}
+.post h1{font-size:24px;line-height:1.4;margin:0 0 8px}
+.extra{margin-top:16px;font-size:14px}
+.extra li{margin-bottom:4px}
+@media (max-width:600px){.wrap{padding:16px 12px 48px}header h1{font-size:24px}.card{padding:14px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="../index.html">← 好文章收藏</a></p>
+<article class="post">
+<h1>Your Ambition is your Agent&#x27;s Bottleneck</h1>
+<div class="meta">Addy Osmani（@addyosmani，Claude Code @anthropicai） · 2026-12-02 15:19，16 分钟阅读 · 254.6万浏览、8208点赞、2万书签、1484转帖、390回复</div>
+<div class="tags"><span class="tag">AI Agent</span><span class="tag">野心</span><span class="tag">验证</span><span class="tag">产品</span><span class="tag">实验</span></div>
+<p class="summary">限制 agent 的往往不是模型能力，而是人给的任务太小、以及没有验证、决策和叫停的能力。</p>
+<ul><li>2x 是同样的事更快，5x 是换流程并行，10x 是换验证方式、做不同的事，100x 是换问题、做不同的产品；每加一个零，瓶颈就换一处。</li><li>10x 生产容易，难的是 10x 可验证的生产：验证对不对、值不值得发、不行就杀掉。</li><li>估算除以 30 来试：三个月变三天，三周变明天，逼出真正的约束、继承来的约束和验证缺口。</li><li>产品上的三招：一个月清掉 backlog 前 50 项（按风险和可验证性分）、做 20 次实验而不是开会争论一次、用低成本先验证“不知道该不该做的功能”，并给它定好保留指标和杀掉日期。</li><li>盯一个信号：回滚率。回滚率一升，先补检查，别急着加零。</li><li>建议在仓库里留一个 IMPOSSIBLE.md，记 agent 做不成的事，模型变了就重跑。</li></ul>
+<h3>原文链接</h3>
+<ul><li><a href="https://x.com/addyosmani/article/2128026328871952420" target="_blank" rel="noopener">原文：https://x.com/addyosmani/article/2128026328871952420</a></li><li><a href="https://x.com/addyosmani/status/2128026328871952420" target="_blank" rel="noopener">帖子：https://x.com/addyosmani/status/2128026328871952420</a></li></ul>
+<h3>文中引用的链接</h3><ul class="extra"><li><a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/" target="_blank" rel="noopener">Felix Rieseberg《How to be more ambitious: A tutorial for humans with models》</a></li></ul>
+</article>
+<div class="nav"><a href="20.html">← 上一篇</a><a href="22.html">下一篇 →</a></div>
+<footer>由 Muse 每日简报整理同步更新 · 好文章收藏</footer>
+</div>
+</body>
+</html>

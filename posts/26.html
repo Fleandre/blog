@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Uber Evals 1 Million Agent Skill Invocations a Month · 好文章收藏</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#fafafa;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#e5e5e5;--accent:#2563eb;--chip:#f0f0f0}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#e8e8e8;--muted:#a0a0a0;--border:#333;--accent:#7aa7ff;--chip:#2a2a2a}}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+header{margin-bottom:24px}
+header h1{font-size:28px;margin:0 0 4px}
+header p{color:var(--muted);margin:0}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--border);margin-bottom:20px;z-index:10}
+#search{width:100%;padding:10px 12px;font-size:15px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)}
+.chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sortrow{margin-top:10px;font-size:13px;color:var(--muted)}
+.sortrow select{font-size:13px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text)}
+#count{font-size:13px;color:var(--muted);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:19px;line-height:1.4;margin:0 0 6px}
+.card h2 a{color:var(--text)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{font-size:12px;background:var(--chip);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.summary{margin:8px 0}
+.card ul,.post ul{margin:8px 0;padding-left:20px}
+.card li,.post li{margin-bottom:4px}
+.orig{font-size:13px;margin-top:10px}
+footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;font-size:14px}
+.back{font-size:14px}
+.post h1{font-size:24px;line-height:1.4;margin:0 0 8px}
+.extra{margin-top:16px;font-size:14px}
+.extra li{margin-bottom:4px}
+@media (max-width:600px){.wrap{padding:16px 12px 48px}header h1{font-size:24px}.card{padding:14px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="../index.html">← 好文章收藏</a></p>
+<article class="post">
+<h1>How Uber Evals 1 Million Agent Skill Invocations a Month</h1>
+<div class="meta">Andrew Mager（Uber Frontier Tech Labs Staff Engineer）、Jason Varbedian、Uday Kiran Medisetty / Uber Engineering（@UberEng） · 2026-11-24 07:29，15 分钟阅读 · 396.7万浏览、10794点赞、3.4万书签、1847转帖、213回复</div>
+<div class="tags"><span class="tag">AI Agent</span><span class="tag">Agent Skills</span><span class="tag">评估</span><span class="tag">验证</span><span class="tag">成本</span></div>
+<p class="summary">Uber 把 agent 技能从 1 个做到 5000 多个、单月超 100 万次调用，核心不是写技能，而是评估和反馈闭环。</p>
+<ul><li>Skill 就是一个 Markdown 目录：SKILL.md（&lt;500 行）+ 脚本和参考资料；常驻加载的只有名称和描述（约 100 tokens），正文运行时才加载。</li><li>分发是三层市场：Always-on（约 100 个通用技能）、Core（经测试维护的推荐技能）、Domain（各团队自建、同行评审后发布）；一个 CLI（aifx）做到“一次安装、所有 agent 通用”，同一技能可在 Claude Code、Codex、OpenCode、Cursor 等上面跑。</li><li>评估看轨迹：是否按正确顺序用了正确的技能和工具、有/无技能对比盲测、回归测试；LLM-as-judge 要配人工标注集；多数情况下带技能的回答更成功且成本更低。</li><li>降本靠工程不是靠模型：用代码代替 LLM、把活派给更便宜模型的子 agent、预运行脚本、把轮询移出主会话，以及受 Cloudflare Code Mode 启发的确定性流程走脚本网关、不把所有工具定义塞进上下文。</li><li>持续改进靠 agent 自报缺陷：常驻技能 log-papercut 提交结构化报告（试了什么、预期什么、实际发生什么、怎么修），三个月收到数千份、已修复数百份；例子包括 PR 技能写共享临时文件致并发冲突、部署技能传 epoch 秒而 API 要毫秒。</li><li>结论：一种格式、一个仓库服务所有 agent；先写 spec.md；少即是多；从 trace 里改进；agent 自己报 bug。</li></ul>
+<h3>原文链接</h3>
+<ul><li><a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/" target="_blank" rel="noopener">原文：https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/</a></li><li><a href="https://x.com/UberEng/status/2125008806249930999" target="_blank" rel="noopener">帖子：https://x.com/UberEng/status/2125008806249930999</a></li></ul>
+<h3>文中引用的链接</h3><ul class="extra"><li><a href="https://www.uber.com/us/en/blog/efficient-software-factory/" target="_blank" rel="noopener">Uber《efficient software factory》</a></li><li><a href="https://agentskills.io/" target="_blank" rel="noopener">Agent Skills 规范</a></li><li><a href="https://blog.cloudflare.com/code-mode/" target="_blank" rel="noopener">Cloudflare《Code Mode》</a></li></ul>
+</article>
+<div class="nav"><a href="25.html">← 上一篇</a><a href="27.html">下一篇 →</a></div>
+<footer>由 Muse 每日简报整理同步更新 · 好文章收藏</footer>
+</div>
+</body>
+</html>
