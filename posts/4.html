@@ -14,10 +14,13 @@ a:hover{text-decoration:underline}
 header{margin-bottom:24px}
 header h1{font-size:28px;margin:0 0 4px}
 header p{color:var(--muted);margin:0}
-.toolbar{position:sticky;top:0;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--border);margin-bottom:20px;z-index:10}
+.toolbar{padding:12px 0;border-bottom:1px solid var(--border);margin-bottom:20px}
 #search{width:100%;padding:10px 12px;font-size:15px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)}
-.chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+.chips{margin-top:10px;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips.expanded{flex-wrap:wrap;overflow:visible}
+.chip{flex:0 0 auto;white-space:nowrap;border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+.tagstoggle{margin-top:8px;font-size:13px;color:var(--muted);background:none;border:none;padding:0;cursor:pointer}
 .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .sortrow{margin-top:10px;font-size:13px;color:var(--muted)}
 .sortrow select{font-size:13px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text)}
