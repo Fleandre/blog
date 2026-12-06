@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Code 2.1.335 — 终端里直接加远程 MCP，一批斜杠命令支持 Tab 补全 · 好文章收藏</title>
+<title>NUB：手机触发、跑在 Tailscale 内网里的本地 supervisor bot · 好文章收藏</title>
 <style>*{box-sizing:border-box}
 :root{--bg:#fafafa;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#e5e5e5;--accent:#2563eb;--chip:#f0f0f0}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#e8e8e8;--muted:#a0a0a0;--border:#333;--accent:#7aa7ff;--chip:#2a2a2a}}
@@ -51,13 +51,13 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="wrap">
 <p class="back"><a href="../index.html">← 好文章收藏</a></p>
 <article class="post">
-<h1>Claude Code 2.1.335 — 终端里直接加远程 MCP，一批斜杠命令支持 Tab 补全</h1>
-<div class="meta">Pandromeda（基于 Anthropic 公开 changelog 的整理，非官方博客） · 2026-12-03</div>
-<div class="tags"><span class="tag">AI Agent</span><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">上下文</span><span class="tag">用量</span></div>
-<p class="summary">直接能用的工作流改进：加 MCP 不用再打开浏览器了。</p>
-<ul><li>新增 <code>claude mcp add --web</code>：不用打开浏览器，直接在终端把远程 MCP 服务器注册为 claude.ai connector（付费计划）。</li><li><code>/model</code>、<code>/effort</code>、<code>/mcp</code>、<code>/advisor</code>、<code>/tui</code>、<code>/color</code> 支持 Tab 补全；新增 <code>/access</code> 查看账号加入了哪些验证项目；新增 <code>Interrupt</code> hook 事件（用户打断正在运行的 turn 时触发）。</li><li>同周另三版（2.1.332–2.1.334，11 月 25 日–12 月 1 日）还加了 REVIEW.md 支持、可搜索的模型选择器等；macOS 上 computer use 的安全限制收紧，更多操作默认被拒。</li><li>2.1.334 把 1M 模型的 auto-compact 默认触发点从约 967K 降到约 400K（实际约 367K），长会话每轮不再带近 1M 上下文。</li><li>想保留 1M：用 <code>/autocompact 1m</code> 或 <code>/config</code> 改回。</li><li>2.1.335 新增 <code>claude mcp add --web</code>（终端直接注册远程 MCP）、<code>/access</code> 命令、<code>Interrupt</code> hook；macOS computer use 的安全规则收紧，更多操作会被默认拒绝。</li></ul>
+<h1>NUB：手机触发、跑在 Tailscale 内网里的本地 supervisor bot</h1>
+<div class="meta">The Rundown University 社区（无正式编程背景的个人项目） · 2026-12-04 01:40 CST</div>
+<div class="tags"><span class="tag">Infra</span><span class="tag">Tailscale</span><span class="tag">自建</span><span class="tag">AI Agent</span></div>
+<p class="summary">几乎就是你现有基础设施的组合：手机发指令，Tailscale 内网里的服务器上 Claude Code / Ollama 干活。</p>
+<ul><li>Ubuntu 服务器上跑一个本地 supervisor bot，通过 Tailscale 内网协调 Claude Code、opencode 和 Ollama。</li><li>手机复制一段构建/审计指令，后台剪贴板监听经 Tailscale webhook 发到服务器，NUB 按任务分流：重活给 Claude Code，私密零成本推理给本地 Ollama，全程不用回桌面。</li><li>和你刚搭的 Peer Relay（阿里云轻量服务器 + Altare 服务器）+ iPhone 连 tailnet 的 setup 直接对应，可复用的思路。</li></ul>
 <h3>原文链接</h3>
-<ul><li><a href="https://pandromeda.com/software/claude-code-21335-whats-new-this-week-explained" target="_blank" rel="noopener">原文：https://pandromeda.com/software/claude-code-21335-whats-new-this-week-explained</a></li><li><a href="https://aitoolranked.com/news/claude-code-autocompact-400k-default-how-to-keep-1m-context" target="_blank" rel="noopener">原文：https://aitoolranked.com/news/claude-code-autocompact-400k-default-how-to-keep-1m-context</a></li><li><a href="https://pandromeda.com/software/claude-code-21335-whats-new-this-week-explained" target="_blank" rel="noopener">相关解读：https://pandromeda.com/software/claude-code-21335-whats-new-this-week-explained</a></li></ul>
+<ul><li><a href="https://app.therundown.ai/community/posts/47c3bfb1-4dc9-4b11-9ec3-10ccc5adc8d2" target="_blank" rel="noopener">原文：https://app.therundown.ai/community/posts/47c3bfb1-4dc9-4b11-9ec3-10ccc5adc8d2</a></li></ul>
 
 </article>
 <div class="nav"><a href="13.html">← 上一篇</a><a href="15.html">下一篇 →</a></div>

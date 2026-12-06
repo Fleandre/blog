@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>stablyai/orca — 在独立 worktree 里并排比较多个 coding agent · 好文章收藏</title>
+<title>Claude Code v2.1.336 — 自动压缩放弃提示、Glob 提速、worktree 卡死修复 · 好文章收藏</title>
 <style>*{box-sizing:border-box}
 :root{--bg:#fafafa;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#e5e5e5;--accent:#2563eb;--chip:#f0f0f0}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#e8e8e8;--muted:#a0a0a0;--border:#333;--accent:#7aa7ff;--chip:#2a2a2a}}
@@ -51,13 +51,13 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="wrap">
 <p class="back"><a href="../index.html">← 好文章收藏</a></p>
 <article class="post">
-<h1>stablyai/orca — 在独立 worktree 里并排比较多个 coding agent</h1>
-<div class="meta">stablyai · 2026-12-03（GitHub Trending 当日第 1 名） · 当日 +1,240 stars，为当日增速第一；12 月 1 日单日 +2,150、11 月 27 日 +2,328</div>
-<div class="tags"><span class="tag">AI Agent</span><span class="tag">Claude Code</span><span class="tag">Codex</span><span class="tag">开源工具</span><span class="tag">worktree</span><span class="tag">开源</span><span class="tag">多 agent</span></div>
-<p class="summary">把“让几个 agent 同时跑同一任务、并排比结果”这个高频手工活做成了一个桌面工具。</p>
-<ul><li>TypeScript 桌面工具，让 Claude Code、Codex 等终端 coding agent 在各自独立的 Git worktree 里跑同一任务，并排比较各 agent 的尝试结果和改动。</li><li>不用再开一堆终端、手动管理多个目录，多 agent 并行试错 + 结果对比一步到位。</li><li>Chou 日常就用 Claude Code 这类 agent 写代码、做实验，经常要对比不同 agent / 不同方案的效果，正好命中。</li><li>开源桌面应用（MIT），跑 Claude Code、Codex、OpenCode、Grok 等 30+ 个 CLI agent，用你自己的订阅，不用另外付费。</li><li>每个 agent 在自己的 git worktree 里工作，互不覆盖；桌面、手机、远程都能跑，还能监控用量和切换账号。</li><li>侦察时星数约 15 万，过去 24 小时新增约 1.9K，仍在快速涨。</li></ul>
+<h1>Claude Code v2.1.336 — 自动压缩放弃提示、Glob 提速、worktree 卡死修复</h1>
+<div class="meta">Anthropic（Claude Code 团队） · 2026-12-04 04:16 CST</div>
+<div class="tags"><span class="tag">AI Agent</span><span class="tag">Claude Code</span><span class="tag">上下文</span></div>
+<p class="summary">2.1.335 隔天又发一版，修的都是长会话和高频操作里会实际踩到的坑。</p>
+<ul><li>自动压缩放弃时会明确提示一行，不再悄悄失败；<code>/status</code> 的用量百分比改按 auto-compact 窗口计算，和 <code>/context</code> 一致。</li><li>Glob 在大仓库里提速：带目录名的模式只搜该目录；修了退出 worktree 会话时 git 慢导致最长 10 分钟卡空白提示的问题。</li><li>Remote Control 相关修了一批：大消息收不到、后台会话重复干活、<code>/btw</code> 边问要等整轮结束等；另有 macOS 上 computer use 安全收紧的延续。</li></ul>
 <h3>原文链接</h3>
-<ul><li><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">原文：https://github.com/stablyai/orca</a></li></ul>
+<ul><li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.336" target="_blank" rel="noopener">原文：https://github.com/anthropics/claude-code/releases/tag/v2.1.336</a></li></ul>
 
 </article>
 <div class="nav"><a href="11.html">← 上一篇</a><a href="13.html">下一篇 →</a></div>

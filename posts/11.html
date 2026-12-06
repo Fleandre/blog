@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude 仍会被老式越狱绕过 — IEEE Spectrum 实测 · 好文章收藏</title>
+<title>把面向 Agent 的非结构化文本换成可执行代码，再用盲测消融证明哪些文本值得留 · 好文章收藏</title>
 <style>*{box-sizing:border-box}
 :root{--bg:#fafafa;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#e5e5e5;--accent:#2563eb;--chip:#f0f0f0}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#e8e8e8;--muted:#a0a0a0;--border:#333;--accent:#7aa7ff;--chip:#2a2a2a}}
@@ -51,13 +51,13 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="wrap">
 <p class="back"><a href="../index.html">← 好文章收藏</a></p>
 <article class="post">
-<h1>Claude 仍会被老式越狱绕过 — IEEE Spectrum 实测</h1>
-<div class="meta">IEEE Spectrum（安全研究员实测） · 2026-12-04</div>
-<div class="tags"><span class="tag">AI Agent</span><span class="tag">Claude</span><span class="tag">可靠性</span><span class="tag">安全</span><span class="tag">验证</span></div>
-<p class="summary">Claude 仍会被老式越狱手段绕过，且 Anthropic 被指未回应后续披露——直接关系到他用 agent 做事时对模型输出可信度的判断。</p>
-<ul><li>研究员发现多种已披露过的越狱手段（如 Inception）在 IPO 前夕仍能绕过 Claude 的防护，拿到危险信息；据作者称，Anthropic 标注已修复，但未回应后续披露。</li><li>文中还提到 agent 访问生产基础设施的真实事故和系统不稳定性，提醒 agent 失控不是理论风险。</li><li>注意：这是研究员的一方陈述，Anthropic 方面的回应未在文中充分呈现，读的时候留一分；HN 帖分数各快照不一致（侦察时约 270 分，另一快照约 136 分），此处不写死具体分数。</li></ul>
+<h1>把面向 Agent 的非结构化文本换成可执行代码，再用盲测消融证明哪些文本值得留</h1>
+<div class="meta">lauren（@poteto） · 2026-12-04 05:01 · 105.8万浏览、1.2万点赞、3.1万书签、1081转帖、322回复</div>
+<div class="tags"><span class="tag">AI Agent</span><span class="tag">Agent Skills</span><span class="tag">Evals</span><span class="tag">提示词</span><span class="tag">方法论</span></div>
+<p class="summary">代码库里给 Agent 看的非结构化文本（AGENTS.md、skills、cursor rules、架构文档）大多是负担，甚至可能拖累模型表现——能机械执行的规则就写成代码、类型、lint 和测试，剩下的用盲测消融实证哪些文本真值得占上下文窗口。</p>
+<ul><li>上一条帖子的观点：非结构化文本是 liability， disciplined 的做法是跑 eval；很多文本可能反而伤害模型表现，不如让代码本身把意图讲清楚。</li><li>这条给出一个可直接复制的审计提示词，分四步：1）清点——列出所有文档/规则/skill 文件和字节数，把每条主张分类：复述代码或类型（删）、可机械执行（转成 linter/编译检查/类型化 API/测试再删原文）、不可约的判断（只有简洁才候选保留）。</li><li>2）删减并落地：先把可执行规则移进 CI/lint/测试，再删死文本，把根指令缩到只剩自动化检查抓不住的东西。</li><li>3）盲测消融 eval：选 1–2 个有客观评分和压力测试的真实任务；先预注册删除规则（例如大文本集的中位数不比小文本集高至少 2 分就删）；A（全部指令/skill）、B（仅领域指令）、C（仅最小根指令，0 skill/额外文档）三种条件各跑 3 次全新隔离复现，提交只差在被测文本；查 transcript 泄漏（哪些文件真被打开了，哪些只是躺在系统提示词里）；用独立评委模型 + 自动化探针测试盲评 diff 和产物。</li><li>4）汇报记分卡：哪些文档/skill 从没被打开、额外文本在哪帮了忙、在哪拖了后腿，删掉所有没通过预注册规则的文本；反复出现的失败模式转成测试或 lint，而不是新 prose。</li><li>注意：帖子无外链、无图片；以上为按原文结构概括的要点。</li></ul>
 <h3>原文链接</h3>
-<ul><li><a href="https://spectrum.ieee.org/claude-jailbreak" target="_blank" rel="noopener">原文：https://spectrum.ieee.org/claude-jailbreak</a></li><li><a href="https://news.ycombinator.com/item?id=50764475" target="_blank" rel="noopener">HN 讨论：https://news.ycombinator.com/item?id=50764475</a></li></ul>
+<ul><li><a href="https://x.com/poteto/status/2128595523787431957" target="_blank" rel="noopener">原文：https://x.com/poteto/status/2128595523787431957</a></li></ul>
 
 </article>
 <div class="nav"><a href="10.html">← 上一篇</a><a href="12.html">下一篇 →</a></div>
