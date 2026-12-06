@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Code v2.1.336 — 自动压缩放弃提示、Glob 提速、worktree 卡死修复 · 好文章收藏</title>
+<title>Anthropic 与 OpenAI 联合声明：未发布模型发现了互联网密码学的数学弱点 · 好文章收藏</title>
 <style>*{box-sizing:border-box}
 :root{--bg:#fafafa;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#e5e5e5;--accent:#2563eb;--chip:#f0f0f0}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#e8e8e8;--muted:#a0a0a0;--border:#333;--accent:#7aa7ff;--chip:#2a2a2a}}
@@ -51,13 +51,13 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="wrap">
 <p class="back"><a href="../index.html">← 好文章收藏</a></p>
 <article class="post">
-<h1>Claude Code v2.1.336 — 自动压缩放弃提示、Glob 提速、worktree 卡死修复</h1>
-<div class="meta">Anthropic（Claude Code 团队） · 2026-12-04 04:16 CST</div>
-<div class="tags"><span class="tag">AI Agent</span><span class="tag">Claude Code</span><span class="tag">上下文</span></div>
-<p class="summary">2.1.335 隔天又发一版，修的都是长会话和高频操作里会实际踩到的坑。</p>
-<ul><li>自动压缩放弃时会明确提示一行，不再悄悄失败；<code>/status</code> 的用量百分比改按 auto-compact 窗口计算，和 <code>/context</code> 一致。</li><li>Glob 在大仓库里提速：带目录名的模式只搜该目录；修了退出 worktree 会话时 git 慢导致最长 10 分钟卡空白提示的问题。</li><li>Remote Control 相关修了一批：大消息收不到、后台会话重复干活、<code>/btw</code> 边问要等整轮结束等；另有 macOS 上 computer use 安全收紧的延续。</li></ul>
+<h1>Anthropic 与 OpenAI 联合声明：未发布模型发现了互联网密码学的数学弱点</h1>
+<div class="meta">Anthropic 与 OpenAI 官方（两站同步发布） · 2026-12-05（周六，晚间公开报道）</div>
+<div class="tags"><span class="tag">AI 安全</span><span class="tag">密码学</span><span class="tag">后量子密码</span><span class="tag">模型能力</span><span class="tag">Infra</span></div>
+<p class="summary">两家实验室罕见联手定调：各自未发布的模型在测试中独立发现了现行互联网密码学里的数学弱点，已上报美国政府，并把自家系统迁往后量子密码的时间表提前到 2027 年上半年。</p>
+<ul><li>弱点一直存在于底层数学中，不影响 NIST 后量子标准，官方称不对公众构成直接威胁；但两家把迁移时间表从“几年后”大幅提前到 2027 年上半年，关键系统更早。</li><li>两家收紧了相关发现的访问权限、加强最强模型的安全管控，并增加防护以防模型被用来开发针对通用密码学的新攻击；具体方法和发现时间线不公开。</li><li>Matt Huang 的解读是当天 X 上最有信息量的“翻译”：椭圆曲线密码出现新的理论攻击、普通计算机即可、不需要量子机、短期风险有限；他把这份联合声明比作“和美联储讲话一样重要、一样 cryptic”。</li><li>注意：声明措辞克制，但当天市场反应激烈（比特币一度抛售），“声明克制、市场紧张”的反差值得留意；不要只看二手解读，原文是定调依据。</li></ul>
 <h3>原文链接</h3>
-<ul><li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.336" target="_blank" rel="noopener">原文：https://github.com/anthropics/claude-code/releases/tag/v2.1.336</a></li></ul>
+<ul><li><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">原文：https://www.anthropic.com/news/joint-statement-cryptography</a></li><li><a href="https://x.com/matthuang/status/2129274509308088643（Paradigm" target="_blank" rel="noopener">相关解读：https://x.com/matthuang/status/2129274509308088643（Paradigm</a></li></ul>
 
 </article>
 <div class="nav"><a href="5.html">← 上一篇</a><a href="7.html">下一篇 →</a></div>

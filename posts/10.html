@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>阿里 Qwen4-35B-A3B 开源 — Apache 2.0、原生 1M 上下文、每 token 只激活约 3B 参数 · 好文章收藏</title>
+<title>Fundamentals of event-driven architecture · 好文章收藏</title>
 <style>*{box-sizing:border-box}
 :root{--bg:#fafafa;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#e5e5e5;--accent:#2563eb;--chip:#f0f0f0}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#e8e8e8;--muted:#a0a0a0;--border:#333;--accent:#7aa7ff;--chip:#2a2a2a}}
@@ -51,13 +51,13 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="wrap">
 <p class="back"><a href="../index.html">← 好文章收藏</a></p>
 <article class="post">
-<h1>阿里 Qwen4-35B-A3B 开源 — Apache 2.0、原生 1M 上下文、每 token 只激活约 3B 参数</h1>
-<div class="meta">阿里巴巴 Qwen 团队（@Alibaba_Qwen） · 2026-12-04（Hugging Face 当日上线） · 上线约 10 小时 Ollama 下载约 18,100 次</div>
-<div class="tags"><span class="tag">开源</span><span class="tag">LLM</span><span class="tag">Qwen</span><span class="tag">本地部署</span><span class="tag">Agent</span></div>
-<p class="summary">国产开源大模型同一条线上的新进展：1M 上下文 + Apache 2.0 + 可本地跑，以后在云服务器或本地部署 agent 时可做廉价模型备选。</p>
-<ul><li>原生多模态 MoE：35B 主参数、每 token 激活约 3.8B，原生 1,048,576 token 上下文，Apache 2.0 协议。</li><li>支持 vLLM、SGLang、llama.cpp、Ollama、MLX 等；4-bit 量化后单张消费级显卡可跑。</li><li>官方称 agentic 评测接近 Qwen3.8-Flash-Next；SGLang 实测单张 RTX 5090 解码 512 tok/s。</li><li>注意：个别媒体把发布时间标为 2026-12-03 20:00 UTC，但 Hugging Face 上线与多家报道均为 12 月 4 日，按 12-04 计入。</li></ul>
+<h1>Fundamentals of event-driven architecture</h1>
+<div class="meta">David Boyne（@boyney123，EventCatalog 创始人，前 AWS、Postman） · 2026-12-04 15:56 CST</div>
+<div class="tags"><span class="tag">Infra</span><span class="tag">事件驱动架构</span><span class="tag">架构模式</span><span class="tag">开源</span><span class="tag">DDD</span></div>
+<p class="summary">十年事件驱动架构经验浓缩成的三个基本功——先搞清系统行为、再掌握消息与集成模式、最后想好长期运维，附一整套可视化图解和开源文档工具。</p>
+<ul><li>三个基本功：识别与设计事件（先理解系统行为再动手，用 event storming 和领域专家一起定事件、命令和聚合根，事件名要明确清晰，而且不是只做一次的工作坊）；掌握消息与集成模式；提前想好 6、12、24 个月后的运维。</li><li>消息模式有点对点、发布/订阅、事件流；集成模式有 claim check、splitter、message translator 等，出自《企业集成模式》一书。</li><li>运维重在文档和标准：谁生产、谁消费、事件怎么发现、怎么演进；给事件定统一标准，必要时在组织内写个 SDK；作者自己的开源项目 EventCatalog（eventcatalog.dev）就是做架构文档的。</li><li>帖子数据（2026-12-06 11:47 读取）：2,083 赞、253 转发、4,302 收藏、20.5 万浏览；3 分钟 X 文章，另有 15 个可视化图解外链（eda-visuals.boyney.io）。</li></ul>
 <h3>原文链接</h3>
-<ul><li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">原文：https://huggingface.co/Qwen/Qwen4-35B-A3B</a></li></ul>
+<ul><li><a href="https://x.com/boyney123/status/2128760301478682629" target="_blank" rel="noopener">原文：https://x.com/boyney123/status/2128760301478682629</a></li></ul>
 
 </article>
 <div class="nav"><a href="9.html">← 上一篇</a><a href="11.html">下一篇 →</a></div>

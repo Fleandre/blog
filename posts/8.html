@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NUB：手机触发、跑在 Tailscale 内网里的本地 supervisor bot · 好文章收藏</title>
+<title>二手 5G 路由器自带卖家的 Tailscale 后门，节点名还是买家的姓 · 好文章收藏</title>
 <style>*{box-sizing:border-box}
 :root{--bg:#fafafa;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#e5e5e5;--accent:#2563eb;--chip:#f0f0f0}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#e8e8e8;--muted:#a0a0a0;--border:#333;--accent:#7aa7ff;--chip:#2a2a2a}}
@@ -51,13 +51,13 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="wrap">
 <p class="back"><a href="../index.html">← 好文章收藏</a></p>
 <article class="post">
-<h1>NUB：手机触发、跑在 Tailscale 内网里的本地 supervisor bot</h1>
-<div class="meta">The Rundown University 社区（无正式编程背景的个人项目） · 2026-12-04 01:40 CST</div>
-<div class="tags"><span class="tag">Infra</span><span class="tag">Tailscale</span><span class="tag">自建</span><span class="tag">AI Agent</span></div>
-<p class="summary">几乎就是你现有基础设施的组合：手机发指令，Tailscale 内网里的服务器上 Claude Code / Ollama 干活。</p>
-<ul><li>Ubuntu 服务器上跑一个本地 supervisor bot，通过 Tailscale 内网协调 Claude Code、opencode 和 Ollama。</li><li>手机复制一段构建/审计指令，后台剪贴板监听经 Tailscale webhook 发到服务器，NUB 按任务分流：重活给 Claude Code，私密零成本推理给本地 Ollama，全程不用回桌面。</li><li>和你刚搭的 Peer Relay（阿里云轻量服务器 + Altare 服务器）+ iPhone 连 tailnet 的 setup 直接对应，可复用的思路。</li></ul>
+<h1>二手 5G 路由器自带卖家的 Tailscale 后门，节点名还是买家的姓</h1>
+<div class="meta">blog.euhe.eu（个人博客） · 2026-12-05（HN 帖子 10:43 UTC） · Hacker News 2026-12-05 当日头条第 1，约 215 分、111 条评论</div>
+<div class="tags"><span class="tag">Infra</span><span class="tag">Tailscale</span><span class="tag">安全</span><span class="tag">自建</span><span class="tag">二手设备</span></div>
+<p class="summary">作者在捷克二手网站花 €160 买的路由器，SSH 进去发现它还连着卖家的 Tailscale 网络——节点名是买家的姓、设为 exit node、把买家家庭局域网广播出去，密钥永不过期。</p>
+<ul><li>节点创建时间是 11 月 25 日——作者第一次联系卖家的当天、交易谈成之前一天；固件里还有一个监听所有接口的无密码 root shell。</li><li>作者随后完整 dump 了 52 个分区，计划刷 Linux 6.12 + OpenWrt 25.12。</li><li>直接关系到他自己的 infra：他跑 tailnet、搭过 Peer Relay、家里 NAS 走 tailnet 访问——一个残留的 tailnet 登录就能把家庭内网暴露给别人；二手设备到手先查 <code>tailscale status</code>、恢复出厂设置的做法有直接参考价值。</li></ul>
 <h3>原文链接</h3>
-<ul><li><a href="https://app.therundown.ai/community/posts/47c3bfb1-4dc9-4b11-9ec3-10ccc5adc8d2" target="_blank" rel="noopener">原文：https://app.therundown.ai/community/posts/47c3bfb1-4dc9-4b11-9ec3-10ccc5adc8d2</a></li></ul>
+<ul><li><a href="https://blog.euhe.eu/posts/second-hand-router-backdoor/" target="_blank" rel="noopener">原文：https://blog.euhe.eu/posts/second-hand-router-backdoor/</a></li></ul>
 
 </article>
 <div class="nav"><a href="7.html">← 上一篇</a><a href="9.html">下一篇 →</a></div>
