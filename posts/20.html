@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>土豆姐的许愿式编程 · 好文章收藏</title>
+<title>Tailscale v1.106.3 — WireGuard 握手加入抗量子加密 ML-KEM-768 · 好文章收藏</title>
 <style>*{box-sizing:border-box}
 :root{--bg:#fafafa;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#e5e5e5;--accent:#2563eb;--chip:#f0f0f0}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#e8e8e8;--muted:#a0a0a0;--border:#333;--accent:#7aa7ff;--chip:#2a2a2a}}
@@ -51,13 +51,13 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="wrap">
 <p class="back"><a href="../index.html">← 好文章收藏</a></p>
 <article class="post">
-<h1>土豆姐的许愿式编程</h1>
-<div class="meta">星川 ✨ StarFlow（@star_flow_ai，已认证） · 2026-12-02 19:58 · 11.9万浏览、670点赞、1046书签、59转帖、31回复</div>
-<div class="tags"><span class="tag">AI Agent</span><span class="tag">提示词</span><span class="tag">代码重构</span><span class="tag">Claude Code</span></div>
-<p class="summary">五条“许愿式”高要求提示词，让 AI 按顶级工程师标准重做你的代码。</p>
-<ul><li>1、把这段代码的性能提升 100 倍</li><li>2、删掉一半代码，同时保留所有功能</li><li>3、找出所有潜在的边界条件和逻辑漏洞</li><li>4、假设你有无限时间，重新审视整个技术方案</li><li>5、以顶级工程师的标准，把这个项目重新打磨一遍</li><li>帖子本身是向网友征求试用反馈的短帖，无外链、无长文；价值在提示词本身，可直接拿去 Claude Code / Codex 上试。</li></ul>
+<h1>Tailscale v1.106.3 — WireGuard 握手加入抗量子加密 ML-KEM-768</h1>
+<div class="meta">Tailscale（Nils @NilsIRL 于 2026-12-03 在 X 发布） · 2026-12-03</div>
+<div class="tags"><span class="tag">Infra</span><span class="tag">Tailscale</span><span class="tag">Peer Relay</span><span class="tag">后量子密码</span><span class="tag">WireGuard</span><span class="tag">安全</span></div>
+<p class="summary">Chou 的 tailnet 还跑在 1.104.7 上，这次更新直接关系到他的节点要不要升级。</p>
+<ul><li>v1.106.3：受支持的 peer 之间的 WireGuard 握手加入 ML-KEM-768（Noise IKhfs），防“先存下来、以后解密”（store now, decrypt later）攻击。</li><li>和第 5 条是同一天的新闻背景：NSA 联合发抗量子警告，WireGuard 在规划 v2，Tailscale 先在现有协议里上了混合密钥交换。</li><li>是否升级、要不要等稳定版值得看一眼；他的阿里云 Peer Relay 节点和各客户端版本也需要一起考虑。</li><li>澄清：Tailscale Peer Relays GA 是 2026 年 2 月 18 日的事，不是这次的新消息，这次只是把它和 v1.106.3 一起列在更新汇总里。</li><li>v1.106.3 新增：受支持 peer 之间的 WireGuard 握手加入 ML-KEM-768，防范“现在存储、以后解密”的攻击。</li><li>1.106.0–1.106.2 仅为测试候选版；你阿里云节点当时是 1.104.7。</li><li>和你之前遇到的 TLS / ML-KEM 中间件问题同属一条线。</li></ul>
 <h3>原文链接</h3>
-<ul><li><a href="https://x.com/star_flow_ai/status/2128096340034867662" target="_blank" rel="noopener">原文：https://x.com/star_flow_ai/status/2128096340034867662</a></li></ul>
+<ul><li><a href="https://releases.fru.dev/products/tailscale" target="_blank" rel="noopener">原文：https://releases.fru.dev/products/tailscale</a></li><li><a href="https://releases.fru.dev/companies/tailscale" target="_blank" rel="noopener">原文：https://releases.fru.dev/companies/tailscale</a></li></ul>
 
 </article>
 <div class="nav"><a href="19.html">← 上一篇</a><a href="21.html">下一篇 →</a></div>
