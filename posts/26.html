@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Uber Evals 1 Million Agent Skill Invocations a Month · 好文章收藏</title>
+<title>Claude Code 2.1.335 — 终端里直接加远程 MCP，一批斜杠命令支持 Tab 补全 · 好文章收藏</title>
 <style>*{box-sizing:border-box}
 :root{--bg:#fafafa;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#e5e5e5;--accent:#2563eb;--chip:#f0f0f0}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#e8e8e8;--muted:#a0a0a0;--border:#333;--accent:#7aa7ff;--chip:#2a2a2a}}
@@ -51,14 +51,14 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="wrap">
 <p class="back"><a href="../index.html">← 好文章收藏</a></p>
 <article class="post">
-<h1>How Uber Evals 1 Million Agent Skill Invocations a Month</h1>
-<div class="meta">Andrew Mager（Uber Frontier Tech Labs Staff Engineer）、Jason Varbedian、Uday Kiran Medisetty / Uber Engineering（@UberEng） · 2026-11-24 07:29，15 分钟阅读 · 396.7万浏览、10794点赞、3.4万书签、1847转帖、213回复</div>
-<div class="tags"><span class="tag">AI Agent</span><span class="tag">Agent Skills</span><span class="tag">评估</span><span class="tag">验证</span><span class="tag">成本</span></div>
-<p class="summary">Uber 把 agent 技能从 1 个做到 5000 多个、单月超 100 万次调用，核心不是写技能，而是评估和反馈闭环。</p>
-<ul><li>Skill 就是一个 Markdown 目录：SKILL.md（&lt;500 行）+ 脚本和参考资料；常驻加载的只有名称和描述（约 100 tokens），正文运行时才加载。</li><li>分发是三层市场：Always-on（约 100 个通用技能）、Core（经测试维护的推荐技能）、Domain（各团队自建、同行评审后发布）；一个 CLI（aifx）做到“一次安装、所有 agent 通用”，同一技能可在 Claude Code、Codex、OpenCode、Cursor 等上面跑。</li><li>评估看轨迹：是否按正确顺序用了正确的技能和工具、有/无技能对比盲测、回归测试；LLM-as-judge 要配人工标注集；多数情况下带技能的回答更成功且成本更低。</li><li>降本靠工程不是靠模型：用代码代替 LLM、把活派给更便宜模型的子 agent、预运行脚本、把轮询移出主会话，以及受 Cloudflare Code Mode 启发的确定性流程走脚本网关、不把所有工具定义塞进上下文。</li><li>持续改进靠 agent 自报缺陷：常驻技能 log-papercut 提交结构化报告（试了什么、预期什么、实际发生什么、怎么修），三个月收到数千份、已修复数百份；例子包括 PR 技能写共享临时文件致并发冲突、部署技能传 epoch 秒而 API 要毫秒。</li><li>结论：一种格式、一个仓库服务所有 agent；先写 spec.md；少即是多；从 trace 里改进；agent 自己报 bug。</li></ul>
+<h1>Claude Code 2.1.335 — 终端里直接加远程 MCP，一批斜杠命令支持 Tab 补全</h1>
+<div class="meta">Pandromeda（基于 Anthropic 公开 changelog 的整理，非官方博客） · 2026-12-03</div>
+<div class="tags"><span class="tag">AI Agent</span><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">上下文</span><span class="tag">用量</span></div>
+<p class="summary">直接能用的工作流改进：加 MCP 不用再打开浏览器了。</p>
+<ul><li>新增 <code>claude mcp add --web</code>：不用打开浏览器，直接在终端把远程 MCP 服务器注册为 claude.ai connector（付费计划）。</li><li><code>/model</code>、<code>/effort</code>、<code>/mcp</code>、<code>/advisor</code>、<code>/tui</code>、<code>/color</code> 支持 Tab 补全；新增 <code>/access</code> 查看账号加入了哪些验证项目；新增 <code>Interrupt</code> hook 事件（用户打断正在运行的 turn 时触发）。</li><li>同周另三版（2.1.332–2.1.334，11 月 25 日–12 月 1 日）还加了 REVIEW.md 支持、可搜索的模型选择器等；macOS 上 computer use 的安全限制收紧，更多操作默认被拒。</li><li>2.1.334 把 1M 模型的 auto-compact 默认触发点从约 967K 降到约 400K（实际约 367K），长会话每轮不再带近 1M 上下文。</li><li>想保留 1M：用 <code>/autocompact 1m</code> 或 <code>/config</code> 改回。</li><li>2.1.335 新增 <code>claude mcp add --web</code>（终端直接注册远程 MCP）、<code>/access</code> 命令、<code>Interrupt</code> hook；macOS computer use 的安全规则收紧，更多操作会被默认拒绝。</li></ul>
 <h3>原文链接</h3>
-<ul><li><a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/" target="_blank" rel="noopener">原文：https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/</a></li><li><a href="https://x.com/UberEng/status/2125008806249930999" target="_blank" rel="noopener">帖子：https://x.com/UberEng/status/2125008806249930999</a></li></ul>
-<h3>文中引用的链接</h3><ul class="extra"><li><a href="https://www.uber.com/us/en/blog/efficient-software-factory/" target="_blank" rel="noopener">Uber《efficient software factory》</a></li><li><a href="https://agentskills.io/" target="_blank" rel="noopener">Agent Skills 规范</a></li><li><a href="https://blog.cloudflare.com/code-mode/" target="_blank" rel="noopener">Cloudflare《Code Mode》</a></li></ul>
+<ul><li><a href="https://pandromeda.com/software/claude-code-21335-whats-new-this-week-explained" target="_blank" rel="noopener">原文：https://pandromeda.com/software/claude-code-21335-whats-new-this-week-explained</a></li><li><a href="https://aitoolranked.com/news/claude-code-autocompact-400k-default-how-to-keep-1m-context" target="_blank" rel="noopener">原文：https://aitoolranked.com/news/claude-code-autocompact-400k-default-how-to-keep-1m-context</a></li><li><a href="https://pandromeda.com/software/claude-code-21335-whats-new-this-week-explained" target="_blank" rel="noopener">相关解读：https://pandromeda.com/software/claude-code-21335-whats-new-this-week-explained</a></li></ul>
+
 </article>
 <div class="nav"><a href="25.html">← 上一篇</a><a href="27.html">下一篇 →</a></div>
 <footer>由 Muse 每日简报整理同步更新 · 好文章收藏</footer>
