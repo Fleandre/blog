@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Building an LLM Inference Engine from Scratch · 好文章收藏</title>
+<title>抖音官方推出 CLI：AI Agent 可代发视频、回评论、管理 AI 分身 · 好文章收藏</title>
 <style>*{box-sizing:border-box}
 :root{--bg:#fafafa;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#e5e5e5;--accent:#2563eb;--chip:#f0f0f0}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#e8e8e8;--muted:#a0a0a0;--border:#333;--accent:#7aa7ff;--chip:#2a2a2a}}
@@ -51,13 +51,13 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="wrap">
 <p class="back"><a href="../index.html">← 好文章收藏</a></p>
 <article class="post">
-<h1>Building an LLM Inference Engine from Scratch</h1>
-<div class="meta">Eason Huang（@GuyOnWifi，已认证） · 2026-12-01 23:58 · 18.1万浏览、2988点赞、3850书签、345转帖、100回复</div>
-<div class="tags"><span class="tag">LLM 推理</span><span class="tag">vLLM</span><span class="tag">SGLang</span><span class="tag">性能优化</span><span class="tag">开源</span></div>
-<p class="summary">从零手写一个 LLM 推理引擎，搞清 vLLM 和 SGLang 的速度到底从哪来——在 RTX 3060 上用 Qwen3-0.6B，从 150 tok/s 一步步优化到 2143 tok/s，约为 vLLM（2176）和 SGLang（2187）最大吞吐的 98%。</p>
-<ul><li>每个优化单独一个 git 提交，可以按提交顺序复现整条优化路径。</li><li>三次大跳跃：FlashAttention 内核（222 → 577 tok/s）、分页 KV cache（577 → 1315）、torch.compile（1451 → 2143）。</li><li>KV cache：因果注意力下过去 token 的 K/V 不变，算一次存起来；batch 8 的 decode 一步从 83.6 ms 降到 11.2 ms。</li><li>连续批处理 + 分块 prefill：静态批处理要等最慢的请求，连续批处理在生成中途接纳/驱逐请求，长 prompt 不阻塞解码。</li><li>FlashAttention：分块计算，不物化完整的 n×n 注意力矩阵，更快也更省显存。</li><li>分页 KV cache：之前每个请求预留整段最大长度的 KV 块，大量浪费；按需以小块分配，batch 可以更大——作者说最大的一跳不是某个 kernel，而是更好的内存管理。</li><li>CUDA graph：GPU 快了以后 CPU 成了瓶颈，把整个 decode 步重放成一次启动；重叠调度让 CPU 在 GPU 跑第 N 步时规划第 N+1 步。</li><li>完整步骤：KV cache → 连续批处理 → 分块 prefill → FlashAttention → 分页 KV cache → 前缀缓存 → CUDA graph → 重叠调度 → torch.compile。</li><li>注意：本次只读了 X 帖子串帖，未打开博客全文和代码仓库核对细节。</li></ul>
+<h1>抖音官方推出 CLI：AI Agent 可代发视频、回评论、管理 AI 分身</h1>
+<div class="meta">leaf_sanren / 抖音开放平台 · 2026-12-04（X 帖子）；平台公告 2026-12-03</div>
+<div class="tags"><span class="tag">抖音</span><span class="tag">CLI</span><span class="tag">AI Agent</span><span class="tag">开放平台</span></div>
+<p class="summary">抖音开放平台官方推出的命令行工具 douyin-open-cli，含抖音 CLI、AI 分身 CLI、兴趣卡 CLI 三项，AI Agent 扫码授权后可用自然语言分析作品、投稿、回评论、管理分身；仅支持个人号。</p>
+<ul><li>官方身份已确认：12 月 3 日开放平台宣布，PANews、IT之家、Unite.AI 三家 12 月 4 日的独立报道口径一致；安装指南在抖音自有域名 lf-aihub.douyinpic.com，接口在开放平台官方域名 open.douyin.com。</li><li>三项能力：抖音 CLI（分析作品数据、投稿、回评论）、AI 分身 CLI（人设、评论区/私信/群聊代运营、克隆音色）、兴趣卡 CLI（问答/测评/小游戏，审核后进信息流）。</li><li>优先打通 Codex、豆包等通用 Agent，其他 Agent 可按开放文档接入；写操作需用户确认、可先预览（--dry-run）。</li><li>风险仍是权限：授权后可读浏览/点赞/搜索/关注/作品记录，并能代发内容；授权有效期说法不一（1 天 vs 两周自动续），以官方文档为准；先用小号试，别上主号，试完在抖音设置里撤回授权。未做二进制审计，不能断言安装包无病毒。</li></ul>
 <h3>原文链接</h3>
-<ul><li><a href="https://x.com/GuyOnWifi/status/2127794447152795796" target="_blank" rel="noopener">原文：https://x.com/GuyOnWifi/status/2127794447152795796</a></li><li><a href="https://easonhuang.dev/blog/llm_inference_engine" target="_blank" rel="noopener">完整文章：https://easonhuang.dev/blog/llm_inference_engine</a></li><li><a href="https://github.com/GuyOnWifi/scheduler（每个优化一个" target="_blank" rel="noopener">代码仓库：https://github.com/GuyOnWifi/scheduler（每个优化一个</a></li></ul>
+<ul><li><a href="https://x.com/leaf_sanren/status/2128703729784545726" target="_blank" rel="noopener">原文：https://x.com/leaf_sanren/status/2128703729784545726</a></li></ul>
 
 </article>
 <div class="nav"><a href="22.html">← 上一篇</a><a href="24.html">下一篇 →</a></div>

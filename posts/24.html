@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent harnesses need their eBPF · 好文章收藏</title>
+<title>stablyai/orca — 在独立 worktree 里并排比较多个 coding agent · 好文章收藏</title>
 <style>*{box-sizing:border-box}
 :root{--bg:#fafafa;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#e5e5e5;--accent:#2563eb;--chip:#f0f0f0}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#e8e8e8;--muted:#a0a0a0;--border:#333;--accent:#7aa7ff;--chip:#2a2a2a}}
@@ -51,13 +51,13 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="wrap">
 <p class="back"><a href="../index.html">← 好文章收藏</a></p>
 <article class="post">
-<h1>Agent harnesses need their eBPF</h1>
-<div class="meta">UT Austin InfraAI / LDOS · 2026-12-01（2026-12-03 上榜 Hacker News，107 分）</div>
-<div class="tags"><span class="tag">AI Agent</span><span class="tag">安全</span><span class="tag">验证</span><span class="tag">Claude Code</span></div>
-<p class="summary">给 coding agent 加一个 eBPF 式、可验证的安全 harness：先验证再执行。</p>
-<ul><li>让 agent 自己写执行策略，用 Z3 先验证再执行，550+ 次运行零违规。</li><li>直接关系到用 Claude Code 跑长任务的安全和预算控制。</li><li>注意：作者自述代码尚未发布，目前是 waitlist 阶段，只能先读文章，不能直接试用。</li></ul>
+<h1>stablyai/orca — 在独立 worktree 里并排比较多个 coding agent</h1>
+<div class="meta">stablyai · 2026-12-03（GitHub Trending 当日第 1 名） · 当日 +1,240 stars，为当日增速第一；12 月 1 日单日 +2,150、11 月 27 日 +2,328</div>
+<div class="tags"><span class="tag">AI Agent</span><span class="tag">Claude Code</span><span class="tag">Codex</span><span class="tag">开源工具</span><span class="tag">worktree</span><span class="tag">开源</span><span class="tag">多 agent</span><span class="tag">多 Agent</span></div>
+<p class="summary">把“让几个 agent 同时跑同一任务、并排比结果”这个高频手工活做成了一个桌面工具。</p>
+<ul><li>TypeScript 桌面工具，让 Claude Code、Codex 等终端 coding agent 在各自独立的 Git worktree 里跑同一任务，并排比较各 agent 的尝试结果和改动。</li><li>不用再开一堆终端、手动管理多个目录，多 agent 并行试错 + 结果对比一步到位。</li><li>Chou 日常就用 Claude Code 这类 agent 写代码、做实验，经常要对比不同 agent / 不同方案的效果，正好命中。</li><li>开源桌面应用（MIT），跑 Claude Code、Codex、OpenCode、Grok 等 30+ 个 CLI agent，用你自己的订阅，不用另外付费。</li><li>每个 agent 在自己的 git worktree 里工作，互不覆盖；桌面、手机、远程都能跑，还能监控用量和切换账号。</li><li>侦察时星数约 15 万，过去 24 小时新增约 1.9K，仍在快速涨。</li><li>同一任务可并排比较各 agent 的尝试结果并检查改动，还带手机端 companion 监控和指挥 agent。</li><li>直接对应他收藏过的 Greg Isenberg“危险地精通 AI agent”、Uber 的 agent 技能评估那条线：是能直接装起来用的多 agent 工作流工具。</li></ul>
 <h3>原文链接</h3>
-<ul><li><a href="https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/" target="_blank" rel="noopener">原文：https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/</a></li></ul>
+<ul><li><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">原文：https://github.com/stablyai/orca</a></li></ul>
 
 </article>
 <div class="nav"><a href="23.html">← 上一篇</a><a href="25.html">下一篇 →</a></div>

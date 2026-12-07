@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>finiteloop/truss — Bret Taylor 做的“给 agent 写代码用的语言” · 好文章收藏</title>
+<title>Tailscale v1.106.3 — WireGuard 握手加入抗量子加密 ML-KEM-768 · 好文章收藏</title>
 <style>*{box-sizing:border-box}
 :root{--bg:#fafafa;--card:#fff;--text:#1a1a1a;--muted:#666;--border:#e5e5e5;--accent:#2563eb;--chip:#f0f0f0}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#e8e8e8;--muted:#a0a0a0;--border:#333;--accent:#7aa7ff;--chip:#2a2a2a}}
@@ -51,13 +51,13 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color
 <div class="wrap">
 <p class="back"><a href="../index.html">← 好文章收藏</a></p>
 <article class="post">
-<h1>finiteloop/truss — Bret Taylor 做的“给 agent 写代码用的语言”</h1>
-<div class="meta">Bret Taylor（Sierra 联合创始人、OpenAI 董事），个人项目 · 仓库创建 2026-11-30，12 月 2 日正式发布并上 Hacker News（12 月 3 日 HN 第 5 名） · 12 月 3 日约 676–698 stars，当日新增约 200+ stars；Apache-2.0 开源</div>
-<div class="tags"><span class="tag">AI Agent</span><span class="tag">开源</span><span class="tag">编程语言</span><span class="tag">形式化验证</span></div>
-<p class="summary">假设代码不再由人手写、而由 agent 写，语言就该为“人的验证”优化，而不是为“人手写方便”优化。</p>
-<ul><li>核心单位是“合约（contract）”：声明数据结构和函数及其形式化验证的行为（返回值、可访问内存、状态变化），实现方（provider）必须附带证明文件证明满足合约；编译器本身用 Lean 验证。</li><li>目标是用 agent 的推理 token 换可靠性、安全性和性能；验证证明据称比构造证明快一个量级。</li><li>作者明言只是原型、意在引发讨论，不是生产可用的语言；标准库已带验证过的 Sort、SHA-256、HTTP 响应成帧、ZIP 解压、JSON 字符串、CRC-32 等示例。</li><li>和第 2 条同属“agent 时代如何验证代码”这条线，是把验证从方法论下沉到语言层面的新思路。</li></ul>
+<h1>Tailscale v1.106.3 — WireGuard 握手加入抗量子加密 ML-KEM-768</h1>
+<div class="meta">Tailscale（Nils @NilsIRL 于 2026-12-03 在 X 发布） · 2026-12-03</div>
+<div class="tags"><span class="tag">Infra</span><span class="tag">Tailscale</span><span class="tag">Peer Relay</span><span class="tag">后量子密码</span><span class="tag">WireGuard</span><span class="tag">安全</span></div>
+<p class="summary">Chou 的 tailnet 还跑在 1.104.7 上，这次更新直接关系到他的节点要不要升级。</p>
+<ul><li>v1.106.3：受支持的 peer 之间的 WireGuard 握手加入 ML-KEM-768（Noise IKhfs），防“先存下来、以后解密”（store now, decrypt later）攻击。</li><li>和第 5 条是同一天的新闻背景：NSA 联合发抗量子警告，WireGuard 在规划 v2，Tailscale 先在现有协议里上了混合密钥交换。</li><li>是否升级、要不要等稳定版值得看一眼；他的阿里云 Peer Relay 节点和各客户端版本也需要一起考虑。</li><li>澄清：Tailscale Peer Relays GA 是 2026 年 2 月 18 日的事，不是这次的新消息，这次只是把它和 v1.106.3 一起列在更新汇总里。</li><li>v1.106.3 新增：受支持 peer 之间的 WireGuard 握手加入 ML-KEM-768，防范“现在存储、以后解密”的攻击。</li><li>1.106.0–1.106.2 仅为测试候选版；你阿里云节点当时是 1.104.7。</li><li>和你之前遇到的 TLS / ML-KEM 中间件问题同属一条线。</li></ul>
 <h3>原文链接</h3>
-<ul><li><a href="https://github.com/finiteloop/truss" target="_blank" rel="noopener">原文：https://github.com/finiteloop/truss</a></li></ul>
+<ul><li><a href="https://releases.fru.dev/products/tailscale" target="_blank" rel="noopener">原文：https://releases.fru.dev/products/tailscale</a></li><li><a href="https://releases.fru.dev/companies/tailscale" target="_blank" rel="noopener">原文：https://releases.fru.dev/companies/tailscale</a></li></ul>
 
 </article>
 <div class="nav"><a href="24.html">← 上一篇</a><a href="26.html">下一篇 →</a></div>
